@@ -58,11 +58,11 @@ C
 C
 C--- Check chordline direction (should be unrotated for camber routines
 C    to function correctly
-      XLE = SEVAL(SBLE,XB,XBP,SB,NB)
-      YLE = SEVAL(SBLE,YB,YBP,SB,NB)
-      XTE = 0.5*(XB(1)+XB(NB))
-      YTE = 0.5*(YB(1)+YB(NB))
-      AROT = ATAN2(YLE-YTE,XTE-XLE) / DTOR
+      XBLE = SEVAL(SBLE,XB,XBP,SB,NB)
+      YBLE = SEVAL(SBLE,YB,YBP,SB,NB)
+      XBTE = 0.5*(XB(1)+XB(NB))
+      YBTE = 0.5*(YB(1)+YB(NB))
+      AROT = ATAN2(YBLE-YBTE,XBTE-XBLE) / DTOR
       IF(ABS(AROT).GT.1.0) THEN
         WRITE(*,*) ' '
         WRITE(*,*) 'Warning: CAMB does not work well on rotated foils'
@@ -1042,14 +1042,14 @@ c      DXC = DXC/DSC
 c      DYC = DYC/DSC
 C
 C---Rational alternative 4/24/01 HHY
-      XLE = SEVAL(SBLE,XB,XBP,SB,NB)
-      YLE = SEVAL(SBLE,YB,YBP,SB,NB)
-      XTE = 0.5*(XB(1)+XB(NB))
-      YTE = 0.5*(YB(1)+YB(NB))
-      CHORD = SQRT((XTE-XLE)**2 + (YTE-YLE)**2)
+      XBLE = SEVAL(SBLE,XB,XBP,SB,NB)
+      YBLE = SEVAL(SBLE,YB,YBP,SB,NB)
+      XBTE = 0.5*(XB(1)+XB(NB))
+      YBTE = 0.5*(YB(1)+YB(NB))
+      CHB = SQRT((XBTE-XBLE)**2 + (YBTE-YBLE)**2)
 C---- set unit chord-line vector
-      DXC = (XTE-XLE) / CHORD
-      DYC = (YTE-YLE) / CHORD
+      DXC = (XBTE-XBLE) / CHB
+      DYC = (YBTE-YBLE) / CHB
 C
 C---- go over each point, changing the y-thickness appropriately
       DO I=1, NB
@@ -1102,11 +1102,11 @@ C
 C
 C--- Check chordline direction (should be unrotated for camber routines)
 C    to function correctly
-      XLE = SEVAL(SBLE,XB,XBP,SB,NB)
-      YLE = SEVAL(SBLE,YB,YBP,SB,NB)
-      XTE = 0.5*(XB(1)+XB(NB))
-      YTE = 0.5*(YB(1)+YB(NB))
-      AROT = ATAN2(YLE-YTE,XTE-XLE) / DTOR
+      XBLE = SEVAL(SBLE,XB,XBP,SB,NB)
+      YBLE = SEVAL(SBLE,YB,YBP,SB,NB)
+      XBTE = 0.5*(XB(1)+XB(NB))
+      YBTE = 0.5*(YB(1)+YB(NB))
+      AROT = ATAN2(YBLE-YBTE,XBTE-XBLE) / DTOR
       IF(ABS(AROT).GT.1.0) THEN
         WRITE(*,*) ' '
         WRITE(*,*) 'Warning: HIGH does not work well on rotated foils'
